@@ -3,8 +3,6 @@ name: Publish portfolio and refresh timeline
 on:
   push:
     branches: [main]
-  schedule:
-    - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
 
 permissions: {}
@@ -41,13 +39,10 @@ jobs:
           if [[ -n "$PORTFOLIO_METADATA_TOKEN" ]]; then
             python3 scripts/build_timeline_snapshot.py --output _site/timeline-counts.json
             echo 'Timeline source: authenticated owner metadata.' >> "$GITHUB_STEP_SUMMARY"
-          elif [[ "$GITHUB_EVENT_NAME" == "schedule" ]]; then
-            echo 'Metadata token is not configured. Scheduled refresh skipped.'
-            exit 0
           else
-            echo 'Metadata token is not configured. Publishing the anonymous baseline.'
+            echo 'Publishing the latest anonymous snapshot from the repository.'
             cp timeline-counts.json _site/timeline-counts.json
-            echo 'Timeline source: checked-in anonymous baseline.' >> "$GITHUB_STEP_SUMMARY"
+            echo 'Timeline source: checked-in anonymous counts.' >> "$GITHUB_STEP_SUMMARY"
           fi
           echo 'publish=true' >> "$GITHUB_OUTPUT"
 
