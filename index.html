@@ -1,24 +1,25 @@
 <!doctype html>
-<html lang="vi">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0a0f19">
-  <meta name="description" content="Portfolio mẫu của Minh An, lập trình viên xây ứng dụng web và công cụ tự động hóa.">
-  <title>Minh An — Portfolio</title>
+  <meta name="description" content="Nguyen Van Duy Anh's AI, data science, and software projects, organized by when they started.">
+  <title>Nguyen Van Duy Anh — Project Portfolio</title>
   <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./timeline.css">
   <script src="./app.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Đến nội dung</a>
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="page-width header-inner">
-      <a class="wordmark" href="./" aria-label="Minh An, trang chủ"><span class="monogram" aria-hidden="true">ma</span><span>Minh An</span></a>
-      <nav class="navigation" aria-label="Điều hướng chính">
-        <a href="#projects">Dự án</a>
-        <a href="#about">Giới thiệu</a>
-        <a href="./cv.html">CV</a>
-        <a class="nav-contact" href="#contact">Liên hệ</a>
+      <a class="wordmark" href="./" aria-label="Nguyen Van Duy Anh, home"><span class="monogram" aria-hidden="true">da</span><span>Duy Anh</span></a>
+      <nav class="navigation" aria-label="Main navigation">
+        <a href="#projects">Roadmap</a>
+        <a href="#about">About</a>
+        <a href="./cv.html">Profile</a>
+        <a class="nav-contact" href="https://github.com/wakeupat4ann">GitHub</a>
       </nav>
     </div>
   </header>
@@ -26,120 +27,310 @@
   <main id="main" class="page-width">
     <section class="hero" aria-labelledby="hero-heading">
       <div class="hero-copy">
-        <p class="eyebrow hero-eyebrow"><span class="small-diamond" aria-hidden="true"></span>Lập trình viên phần mềm</p>
-        <h1 id="hero-heading">Xin chào, mình là <span>Minh An.</span></h1>
-        <p class="hero-description">Mình xây ứng dụng web và công cụ tự động hóa để những việc lặp lại hằng ngày dễ làm hơn.</p>
+        <p class="eyebrow hero-eyebrow"><span class="small-diamond" aria-hidden="true"></span>AI &amp; Data Science</p>
+        <h1 id="hero-heading">Hi, I’m <span>Duy Anh.</span></h1>
+        <p class="hero-description">I build projects across AI, data science, and software. Explore how my work has evolved from one repository to the next.</p>
         <div class="hero-actions">
-          <a class="button button-primary" href="#projects">Xem dự án</a>
-          <a class="button button-secondary" href="./cv.html">Xem CV</a>
+          <a class="button button-primary" href="#projects">Explore the roadmap</a>
+          <a class="button button-secondary" href="https://github.com/wakeupat4ann">GitHub profile</a>
         </div>
-        <p class="hero-stack"><span aria-hidden="true"></span>TypeScript <b>·</b> Python <b>·</b> PostgreSQL</p>
+        <p class="hero-stack"><span aria-hidden="true"></span>15 public projects <b>·</b> 2024–2026</p>
       </div>
 
       <section class="project-map" aria-labelledby="map-heading">
         <div class="map-header">
           <div>
-            <h2 id="map-heading">Bản đồ dự án</h2>
-            <p id="map-instructions">Chọn một điểm để khám phá.</p>
+            <h2 id="map-heading">Project map</h2>
+            <p id="map-instructions">Choose a point to explore a project.</p>
           </div>
           <button id="motion-toggle" class="motion-toggle" type="button" aria-pressed="false" hidden>
-            <span class="motion-icon" aria-hidden="true"></span><span class="motion-label">Chuyển động</span>
+            <span class="motion-icon" aria-hidden="true"></span><span class="motion-label">Motion</span>
           </button>
         </div>
         <div class="map-stage">
           <canvas id="map-canvas" aria-hidden="true"></canvas>
-          <div class="map-nodes" role="group" aria-label="Chọn dự án" aria-describedby="map-instructions">
-            <a class="map-pin pin-pulse" id="map-node-pulse" href="#pulse" data-map-node="pulse" data-title="Pulse" data-summary="Theo dõi các chỉ số vận hành trên một màn hình."><span class="pin-dot" aria-hidden="true"></span><span class="pin-label">Pulse</span></a>
-            <a class="map-pin pin-fieldnotes" id="map-node-fieldnotes" href="#fieldnotes" data-map-node="fieldnotes" data-title="Fieldnotes" data-summary="Lưu và tìm lại ghi chú kỹ thuật ở một nơi."><span class="pin-dot" aria-hidden="true"></span><span class="pin-label">Fieldnotes</span></a>
-            <a class="map-pin pin-queue" id="map-node-queue" href="#queue" data-map-node="queue" data-title="Queue Lab" data-summary="Theo dõi vòng đời của webhook, từ lúc nhận đến khi xử lý xong."><span class="pin-dot" aria-hidden="true"></span><span class="pin-label">Queue Lab</span></a>
+          <div class="map-nodes" role="group" aria-label="Featured projects" aria-describedby="map-instructions">
+            <a class="map-pin" href="#vinfinx" aria-label="VinFinx" data-map-node="vinfinx" data-title="VinFinx" data-summary="A financial guidance demo with home valuation and a mobile walkthrough."><span class="pin-dot" aria-hidden="true"></span><span class="pin-label">VinFinx</span></a>
+            <a class="map-pin" href="#ai-incident-database-explorer" aria-label="AI Incident Database Explorer" data-map-node="ai-incident-database-explorer" data-title="AI Incident Database Explorer" data-summary="A dashboard for exploring AI incidents by time, risk, and location."><span class="pin-dot" aria-hidden="true"></span><span class="pin-label">AI Incidents</span></a>
+            <a class="map-pin" href="#pathlaw" aria-label="PathLaw" data-map-node="pathlaw" data-title="PathLaw" data-summary="Quantitative experiments with path signatures and market data."><span class="pin-dot" aria-hidden="true"></span><span class="pin-label">PathLaw</span></a>
           </div>
         </div>
         <div class="map-footer">
           <div class="map-preview" aria-live="polite" aria-atomic="true">
-            <h3 id="map-title">Pulse</h3>
-            <p id="map-summary">Theo dõi các chỉ số vận hành trên một màn hình.</p>
+            <h3 id="map-title">VinFinx</h3>
+            <p id="map-summary">A financial guidance demo with home valuation and a mobile walkthrough.</p>
           </div>
-          <a id="map-link" class="map-link" href="#pulse">Đến dự án</a>
+          <a id="map-link" class="map-link" href="#vinfinx">View project</a>
         </div>
       </section>
     </section>
 
-    <section class="section projects-section" id="projects" aria-labelledby="projects-heading">
-      <div class="section-heading">
+    <section class="section timeline-section" id="projects" aria-labelledby="projects-heading">
+      <div class="section-heading timeline-heading">
         <div>
-          <h2 id="projects-heading">Dự án nổi bật</h2>
-          <p>Ba dự án mẫu về dữ liệu, ghi chú và tự động hóa.</p>
+          <h2 id="projects-heading">Project timeline</h2>
+          <p>Projects by repository creation date, newest first.</p>
         </div>
+        <p class="timeline-legend"><span aria-hidden="true">?</span> Private project</p>
       </div>
-      <div class="project-grid">
-        <article class="project-card card-pulse" id="pulse" aria-labelledby="pulse-title">
-          <img class="project-image" src="./assets/pulse.webp" alt="Dashboard Pulse với biểu đồ lượt xử lý và các chỉ số vận hành" width="1065" height="510">
-          <div class="card-content">
-            <p class="project-category">Dữ liệu &amp; trực quan hóa</p>
-            <h3 id="pulse-title">Pulse</h3>
-            <p class="project-description">Một dashboard gom các chỉ số vận hành và giúp nhận ra những thay đổi cần chú ý.</p>
-            <ul class="tags" aria-label="Công nghệ"><li>TypeScript</li><li>SQL</li></ul>
-            <details>
-              <summary>Chi tiết dự án</summary>
-              <p>Dữ liệu vận hành được gom theo ngày và lọc theo nguồn. Chi tiết từng chỉ số cho biết dữ liệu cập nhật lần cuối lúc nào, để người xem dễ phân biệt số giảm với dữ liệu đến muộn.</p>
-            </details>
+      <div class="timeline-year">
+      <h3 id="project-year-2026">2026</h3>
+      <ol class="timeline-list" aria-labelledby="project-year-2026" role="list">
+        <li class="timeline-entry" id="interactive-portfolio" tabindex="-1">
+          <time class="timeline-date" datetime="2026-12-04">Dec 4</time>
+          <div class="timeline-project">
+            <h4>Interactive Portfolio</h4>
+            <p>This static GitHub Pages site pairs a project map with a chronological roadmap.</p>
+            <ul class="timeline-tags" aria-label="Project details" role="list">
+              <li>CSS</li>
+            </ul>
           </div>
-        </article>
-
-        <article class="project-card card-field" id="fieldnotes" aria-labelledby="fieldnotes-title">
-          <img class="project-image" src="./assets/fieldnotes.webp" alt="Fieldnotes với danh sách ghi chú bên cạnh vùng soạn thảo" width="1065" height="510">
-          <div class="card-content">
-            <p class="project-category">Công cụ cá nhân</p>
-            <h3 id="fieldnotes-title">Fieldnotes</h3>
-            <p class="project-description">Một sổ tay cho ghi chú kỹ thuật, có tìm kiếm, thẻ chủ đề và chế độ xem Markdown.</p>
-            <ul class="tags" aria-label="Công nghệ"><li>JavaScript</li><li>IndexedDB</li></ul>
-            <details>
-              <summary>Chi tiết dự án</summary>
-              <p>Ghi chú lưu trên trình duyệt để mở lại khi mất mạng. Chế độ chia đôi màn hình cho phép đọc bản xem trước trong lúc viết và có thể xuất nội dung ra tệp Markdown.</p>
-            </details>
+          <div class="timeline-links">
+            <a href="https://github.com/wakeupat4ann/portfolio-demo" aria-label="Interactive Portfolio repository">Repository</a>
           </div>
-        </article>
-
-        <article class="project-card card-queue" id="queue" aria-labelledby="queue-title">
-          <img class="project-image" src="./assets/queue.webp" alt="Queue Lab minh họa đường đi của một sự kiện qua hàng đợi xử lý" width="1065" height="510">
-          <div class="card-content">
-            <p class="project-category">Backend &amp; tự động hóa</p>
-            <h3 id="queue-title">Queue Lab</h3>
-            <p class="project-description">Mô phỏng cách webhook vào hàng đợi, được xử lý và thử lại nếu gặp lỗi.</p>
-            <ul class="tags" aria-label="Công nghệ"><li>Python</li><li>Redis</li></ul>
-            <details>
-              <summary>Chi tiết dự án</summary>
-              <p>Mỗi sự kiện có nhật ký từ lúc tiếp nhận đến khi worker xử lý xong. Khi lỗi xảy ra, nhật ký hiển thị số lần thử lại và thời điểm chạy lần tiếp theo.</p>
-            </details>
+        </li>
+        <li class="timeline-private">
+          <ul class="timeline-mysteries" aria-label="Private projects" role="list">
+            <li><span aria-hidden="true">?</span><span class="timeline-sr-only">Private project</span></li>
+          </ul>
+        </li>
+        <li class="timeline-entry" id="vinfinx" tabindex="-1">
+          <time class="timeline-date" datetime="2026-11-05">Nov 5</time>
+          <div class="timeline-project">
+            <h4>VinFinx</h4>
+            <p>A three-role financial-guidance demo with indicative home valuation, a financial health view and an interactive mobile walkthrough.</p>
+            <ul class="timeline-tags" aria-label="Project details" role="list">
+              <li>Python</li>
+            </ul>
           </div>
-        </article>
+          <div class="timeline-links">
+            <a href="https://github.com/wakeupat4ann/VinFinx-APRU-Grand-Final-Demo" aria-label="VinFinx repository">Repository</a>
+          </div>
+        </li>
+        <li class="timeline-private">
+          <ul class="timeline-mysteries" aria-label="Private projects" role="list">
+            <li><span aria-hidden="true">?</span><span class="timeline-sr-only">Private project</span></li>
+            <li><span aria-hidden="true">?</span><span class="timeline-sr-only">Private project</span></li>
+            <li><span aria-hidden="true">?</span><span class="timeline-sr-only">Private project</span></li>
+          </ul>
+        </li>
+        <li class="timeline-private">
+          <ul class="timeline-mysteries" aria-label="Private projects" role="list">
+            <li><span aria-hidden="true">?</span><span class="timeline-sr-only">Private project</span></li>
+          </ul>
+        </li>
+        <li class="timeline-entry" id="financial-document-assistant" tabindex="-1">
+          <time class="timeline-date" datetime="2026-09-07">Sep 7</time>
+          <div class="timeline-project">
+            <h4>Financial Document Assistant</h4>
+            <p>A retrieval-augmented assistant for Vietnamese financial reports that preserves table context and cites the pages behind its answers.</p>
+            <ul class="timeline-tags" aria-label="Project details" role="list">
+              <li>Python</li>
+            </ul>
+          </div>
+          <div class="timeline-links">
+            <a href="https://github.com/wakeupat4ann/AI-Assessment-Test" aria-label="Financial Document Assistant repository">Repository</a>
+          </div>
+        </li>
+        <li class="timeline-entry" id="research-and-ml-profile" tabindex="-1">
+          <time class="timeline-date" datetime="2026-08-14">Aug 14</time>
+          <div class="timeline-project">
+            <h4>Research and ML Profile</h4>
+            <p>An overview of research interests in language-model agents, multi-agent interaction and production machine learning.</p>
+          </div>
+          <div class="timeline-links">
+            <a href="https://github.com/wakeupat4ann/wakeupat4am" aria-label="Research and ML Profile repository">Repository</a>
+          </div>
+        </li>
+        <li class="timeline-private">
+          <ul class="timeline-mysteries" aria-label="Private projects" role="list">
+            <li><span aria-hidden="true">?</span><span class="timeline-sr-only">Private project</span></li>
+          </ul>
+        </li>
+        <li class="timeline-entry" id="pathlaw" tabindex="-1">
+          <time class="timeline-date" datetime="2026-07-02">Jul 2</time>
+          <div class="timeline-project">
+            <h4>PathLaw</h4>
+            <p>A quantitative research project exploring how path signatures describe stochastic processes, with synthetic tests and a market data pipeline.</p>
+            <ul class="timeline-tags" aria-label="Project details" role="list">
+              <li>Python</li>
+            </ul>
+          </div>
+          <div class="timeline-links">
+            <a href="https://github.com/wakeupat4ann/PathLawDynamic---Quant-Project-For-Practicing" aria-label="PathLaw repository">Repository</a>
+          </div>
+        </li>
+        <li class="timeline-private">
+          <ul class="timeline-mysteries" aria-label="Private projects" role="list">
+            <li><span aria-hidden="true">?</span><span class="timeline-sr-only">Private project</span></li>
+            <li><span aria-hidden="true">?</span><span class="timeline-sr-only">Private project</span></li>
+            <li><span aria-hidden="true">?</span><span class="timeline-sr-only">Private project</span></li>
+          </ul>
+        </li>
+        <li class="timeline-entry" id="housing-valuation-model" tabindex="-1">
+          <time class="timeline-date" datetime="2026-06-29">Jun 29</time>
+          <div class="timeline-project">
+            <h4>Vietnamese Housing Valuation Model</h4>
+            <p>An automated valuation model for Vietnamese landed homes with uncertainty intervals and checks for listings outside its reliable coverage.</p>
+            <ul class="timeline-tags" aria-label="Project details" role="list">
+              <li>Python</li>
+            </ul>
+          </div>
+          <div class="timeline-links">
+            <a href="https://github.com/wakeupat4ann/AVM_MikeGreen" aria-label="Vietnamese Housing Valuation Model repository">Repository</a>
+          </div>
+        </li>
+        <li class="timeline-private">
+          <ul class="timeline-mysteries" aria-label="Private projects" role="list">
+            <li><span aria-hidden="true">?</span><span class="timeline-sr-only">Private project</span></li>
+          </ul>
+        </li>
+        <li class="timeline-entry" id="diffusion-planning" tabindex="-1">
+          <time class="timeline-date" datetime="2026-05-25">May 25</time>
+          <div class="timeline-project">
+            <h4>Failure-Memory Diffusion Planning</h4>
+            <p>A GridWorld experiment comparing standard diffusion planning with a planner that remembers failed routes.</p>
+            <ul class="timeline-tags" aria-label="Project details" role="list">
+              <li>Python</li>
+            </ul>
+          </div>
+        </li>
+        <li class="timeline-entry" id="ai-incident-database-explorer" tabindex="-1">
+          <time class="timeline-date" datetime="2026-05-16">May 16</time>
+          <div class="timeline-project">
+            <h4>AI Incident Database Explorer</h4>
+            <p>A Python Shiny dashboard for exploring AI incidents by time, risk, geography and the sources that draw public attention.</p>
+            <ul class="timeline-tags" aria-label="Project details" role="list">
+              <li>Jupyter Notebook</li>
+            </ul>
+          </div>
+          <div class="timeline-links">
+            <a href="https://github.com/wakeupat4ann/Project-2---DataVisualization" aria-label="AI Incident Database Explorer repository">Repository</a>
+          </div>
+        </li>
+        <li class="timeline-entry" id="high-dimensional-volume-estimation" tabindex="-1">
+          <time class="timeline-date" datetime="2026-05-06">May 6</time>
+          <div class="timeline-project">
+            <h4>High-Dimensional Volume Estimation</h4>
+            <p>Notebook experiments that compare computed and estimated volumes of high-dimensional shapes and visualize the lower-dimensional cases.</p>
+            <ul class="timeline-tags" aria-label="Project details" role="list">
+              <li>Jupyter Notebook</li>
+            </ul>
+          </div>
+        </li>
+        <li class="timeline-entry" id="penguin-data-dashboard" tabindex="-1">
+          <time class="timeline-date" datetime="2026-04-05">Apr 5</time>
+          <div class="timeline-project">
+            <h4>Penguin Data Dashboard</h4>
+            <p>An interactive dashboard for exploring penguin measurements, with clustering and forecasting experiments alongside the visualizations.</p>
+            <ul class="timeline-tags" aria-label="Project details" role="list">
+              <li>Python</li>
+            </ul>
+          </div>
+          <div class="timeline-links">
+            <a href="https://github.com/wakeupat4ann/Project-1---Data-Visualization" aria-label="Penguin Data Dashboard repository">Repository</a>
+          </div>
+        </li>
+        <li class="timeline-entry" id="multimodal-fashion-recommendation" tabindex="-1">
+          <time class="timeline-date" datetime="2026-03-30">Mar 30</time>
+          <div class="timeline-project">
+            <h4>Multimodal Fashion Recommendation</h4>
+            <p>A fashion recommender that combines visual embeddings, ranking models and collaborative filtering in a web demo.</p>
+            <ul class="timeline-tags" aria-label="Project details" role="list">
+              <li>Jupyter Notebook</li>
+            </ul>
+          </div>
+        </li>
+        <li class="timeline-entry" id="explainable-fraud-detection" tabindex="-1">
+          <time class="timeline-date" datetime="2026-03-03">Mar 3</time>
+          <div class="timeline-project">
+            <h4>Explainable Fraud Detection</h4>
+            <p>An ensemble for transaction scoring with model explanations, a local scoring API and a web dashboard.</p>
+            <ul class="timeline-tags" aria-label="Project details" role="list">
+              <li>Jupyter Notebook</li>
+            </ul>
+          </div>
+        </li>
+        <li class="timeline-private">
+          <ul class="timeline-mysteries" aria-label="Private projects" role="list">
+            <li><span aria-hidden="true">?</span><span class="timeline-sr-only">Private project</span></li>
+            <li><span aria-hidden="true">?</span><span class="timeline-sr-only">Private project</span></li>
+            <li><span aria-hidden="true">?</span><span class="timeline-sr-only">Private project</span></li>
+            <li><span aria-hidden="true">?</span><span class="timeline-sr-only">Private project</span></li>
+          </ul>
+        </li>
+        <li class="timeline-private">
+          <ul class="timeline-mysteries" aria-label="Private projects" role="list">
+            <li><span aria-hidden="true">?</span><span class="timeline-sr-only">Private project</span></li>
+          </ul>
+        </li>
+      </ol>
+      </div>
+      <div class="timeline-year">
+      <h3 id="project-year-2025">2025</h3>
+      <ol class="timeline-list" aria-labelledby="project-year-2025" role="list">
+        <li class="timeline-entry" id="vinhousing" tabindex="-1">
+          <time class="timeline-date" datetime="2025-12-01">Dec 1</time>
+          <div class="timeline-project">
+            <h4>VinHousing</h4>
+            <p>An off-campus housing platform with verified listings, rental requests, contract workflows and issue reporting.</p>
+            <ul class="timeline-tags" aria-label="Project details" role="list">
+              <li>JavaScript</li>
+            </ul>
+          </div>
+          <div class="timeline-links">
+            <a href="https://github.com/wakeupat4ann/VinUni-database-project-VinHousing" aria-label="VinHousing repository">Repository</a>
+          </div>
+        </li>
+        <li class="timeline-entry" id="hvac-energy-optimization" tabindex="-1">
+          <time class="timeline-date" datetime="2025-10-13">Oct 13</time>
+          <div class="timeline-project">
+            <h4>HVAC Energy Optimization</h4>
+            <p>A building-control simulation that trains a PPO agent to adjust HVAC actions in response to consumption and time-of-use pricing.</p>
+            <ul class="timeline-tags" aria-label="Project details" role="list">
+              <li>Python</li>
+            </ul>
+          </div>
+          <div class="timeline-links">
+            <a href="https://github.com/wakeupat4ann/PPO---Energy-Optimization" aria-label="HVAC Energy Optimization repository">Repository</a>
+          </div>
+        </li>
+      </ol>
+      </div>
+      <div class="timeline-year">
+      <h3 id="project-year-2024">2024</h3>
+      <ol class="timeline-list" aria-labelledby="project-year-2024" role="list">
+        <li class="timeline-entry" id="keyword-extraction-and-retrieval" tabindex="-1">
+          <time class="timeline-date" datetime="2024-11-19">Nov 19</time>
+          <div class="timeline-project">
+            <h4>Keyword Extraction and Retrieval</h4>
+            <p>An early research prototype that experiments with extracting keywords and ranking candidates with several retrieval models.</p>
+          </div>
+          <div class="timeline-links">
+            <a href="https://github.com/wakeupat4ann/Urop24" aria-label="Keyword Extraction and Retrieval repository">Repository</a>
+          </div>
+        </li>
+      </ol>
       </div>
     </section>
 
     <section class="section about-section" id="about" aria-labelledby="about-heading">
       <div class="about-content">
-        <h2 id="about-heading">Giới thiệu</h2>
-        <p>Mình thích làm việc ở chỗ giao nhau giữa giao diện và hệ thống phía sau. Mình thường bắt đầu bằng cách tìm hiểu người dùng làm việc ra sao, rồi dựng một bản nhỏ để họ thử sớm.</p>
-        <p>Hiện mình quan tâm đến cách thiết kế công cụ nội bộ dễ sử dụng và dễ bảo trì.</p>
-        <a class="text-link" href="./cv.html">Xem CV mẫu</a>
+        <h2 id="about-heading">About</h2>
+        <p>I’m Nguyen Van Duy Anh. My public projects include financial guidance tools, dashboards for exploring data, and experiments in machine learning and quantitative research.</p>
+        <a class="text-link" href="./cv.html">View my profile</a>
       </div>
-      <dl class="skills-panel">
-        <div><dt>Giao diện</dt><dd>TypeScript, HTML &amp; CSS</dd></div>
-        <div><dt>API &amp; dữ liệu</dt><dd>Python, PostgreSQL, Redis</dd></div>
-        <div><dt>Công cụ</dt><dd>Git, Docker, GitHub Actions</dd></div>
-      </dl>
-    </section>
-
-    <section class="section contact-section" id="contact" aria-labelledby="contact-heading">
-      <div><h2 id="contact-heading">Liên hệ</h2><p>Trao đổi về dự án web, dữ liệu hoặc công cụ nội bộ.</p></div>
-      <a class="button button-secondary contact-button" href="mailto:minhan@example.com">minhan@example.com</a>
+      <div class="skills-panel profile-links">
+        <div><span>GitHub</span><a class="text-link" href="https://github.com/wakeupat4ann">@wakeupat4ann</a></div>
+        <div><span>Public work</span><a class="text-link" href="#projects">Project roadmap</a></div>
+      </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="page-width footer-inner">
-      <span>Minh An · Portfolio mẫu</span>
-      <a href="#main">Về đầu trang</a>
+      <span>Nguyen Van Duy Anh</span>
+      <a href="#main">Back to top</a>
     </div>
   </footer>
 </body>

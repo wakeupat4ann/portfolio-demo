@@ -1,18 +1,15 @@
-const stations = [
+const stationPositions = [
   {
-    id: 'pulse',
     x: 29,
     y: 46,
     color: '#a7a9ff',
   },
   {
-    id: 'fieldnotes',
     x: 63,
     y: 28,
     color: '#6fd5fb',
   },
   {
-    id: 'queue',
     x: 71,
     y: 67,
     color: '#82e7bf',
@@ -57,6 +54,10 @@ if (mapElement) {
 }
 
 function initializeMap(map) {
+  const nodes = Array.from(map.querySelectorAll('[data-map-node]')).slice(0, stationPositions.length);
+  if (!nodes.length) return;
+
+  const stations = stationPositions.slice(0, nodes.length);
   const canvas = map.querySelector('#map-canvas');
   const title = map.querySelector('#map-title');
   const summary = map.querySelector('#map-summary');
@@ -64,23 +65,11 @@ function initializeMap(map) {
   const motionButton = map.querySelector('#motion-toggle');
   const motionLabel = motionButton?.querySelector('.motion-label');
   const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const drawing = canvas && createDrawing(canvas);
+  const drawing = canvas && createDrawing(canvas, stations);
   let activeStation = stations[0];
   let motion = !motionPreference.matches;
   let visible = true;
   let frame = 0;
-
-  const nodes = stations.map((station) => {
-    const button = map.querySelector(`[data-map-node="${station.id}"]`);
-
-    if (button) {
-      button.setAttribute('role', 'button');
-      button.style.left = `${station.x}%`;
-      button.style.top = `${station.y}%`;
-    }
-
-    return button;
-  });
 
   function drawFrame(time) {
     frame = 0;
@@ -103,33 +92,38 @@ function initializeMap(map) {
 
   function selectStation(index) {
     const button = nodes[index];
-    if (!button) return;
-
     activeStation = stations[index];
 
     for (const [nodeIndex, node] of nodes.entries()) {
-      node?.setAttribute('aria-pressed', String(nodeIndex === index));
+      node.setAttribute('aria-pressed', String(nodeIndex === index));
     }
 
-    if (title) title.textContent = button.dataset.title;
-    if (summary) summary.textContent = button.dataset.summary;
-    if (link) link.href = `#${activeStation.id}`;
+    if (title) title.textContent = button.dataset.title || button.textContent.trim();
+    if (summary) summary.textContent = button.dataset.summary || '';
+    if (link) link.href = button.getAttribute('href') || `#${button.dataset.mapNode}`;
     refresh();
   }
 
   function setMotion(enabled) {
     motion = enabled;
     motionButton?.setAttribute('aria-pressed', String(motion));
-    if (motionLabel) motionLabel.textContent = motion ? 'Tắt chuyển động' : 'Bật chuyển động';
+    if (motionLabel) motionLabel.textContent = motion ? 'Turn motion off' : 'Turn motion on';
     refresh();
   }
 
   for (const [index, button] of nodes.entries()) {
-    button?.addEventListener('click', (event) => {
+    const { x, y, color } = stations[index];
+    button.setAttribute('role', 'button');
+    button.style.left = `${x}%`;
+    button.style.top = `${y}%`;
+    button.style.setProperty('--pin-color', color);
+
+    button.addEventListener('click', (event) => {
       event.preventDefault();
       selectStation(index);
     });
-    button?.addEventListener('keydown', (event) => {
+    button.addEventListener('keydown', (event) => {
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
       if (event.key === ' ') {
         event.preventDefault();
         selectStation(index);
@@ -143,13 +137,13 @@ function initializeMap(map) {
       event.preventDefault();
       const next = (index + offset + nodes.length) % nodes.length;
       selectStation(next);
-      nodes[next]?.focus();
+      nodes[next].focus();
     });
   }
 
   if (drawing && motionButton) {
     motionButton.hidden = false;
-    motionButton.setAttribute('aria-label', 'Chuyển động bản đồ');
+    motionButton.setAttribute('aria-label', 'Map motion');
     motionButton.addEventListener('click', () => setMotion(!motion));
   }
   motionPreference.addEventListener('change', (event) => setMotion(!event.matches));
@@ -173,7 +167,7 @@ function initializeMap(map) {
   setMotion(motion);
 }
 
-function createDrawing(canvas) {
+function createDrawing(canvas, stations) {
   const context = canvas.getContext('2d');
   const layer = document.createElement('canvas');
   const backdrop = layer.getContext('2d');
