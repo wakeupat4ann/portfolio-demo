@@ -7,6 +7,8 @@
   <meta name="description" content="Nguyen Van Duy Anh's public project profile.">
   <title>Profile — Nguyen Van Duy Anh</title>
   <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./timeline.css">
+  <script src="./timeline-live.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#profile">Skip to content</a>
@@ -35,15 +37,13 @@
       </header>
       <section>
         <h2>Selected projects</h2>
-        <ul class="cv-projects">
-          <li><a href="./#vinfinx">VinFinx</a><p>A three-role financial-guidance demo with indicative home valuation, a financial health view and an interactive mobile walkthrough.</p></li>
-          <li><a href="./#ai-incident-database-explorer">AI Incident Database Explorer</a><p>A Python Shiny dashboard for exploring AI incidents by time, risk, geography and the sources that draw public attention.</p></li>
-          <li><a href="./#pathlaw">PathLaw</a><p>A quantitative research project exploring how path signatures describe stochastic processes, with synthetic tests and a market data pipeline.</p></li>
-        </ul>
+        <div id="timeline-status" class="timeline-status" role="status">Checking GitHub for public projects…</div>
+        <ul class="cv-projects" id="profile-projects"></ul>
+        <noscript><p><a class="text-link" href="https://github.com/wakeupat4ann?tab=repositories">Browse public projects on GitHub</a>.</p></noscript>
       </section>
       <section>
         <h2>Project roadmap</h2>
-        <p>Browse 15 public projects from 2024–2026 on the <a class="text-link" href="./#projects">full roadmap</a>.</p>
+        <p>Browse my public projects on the <a class="text-link" href="./#projects">full roadmap</a>.</p>
       </section>
     </article>
   </main>

@@ -180,3 +180,27 @@
   .timeline-links { grid-column: 1; }
   .timeline-date { margin-top: 0; }
 }
+
+.timeline-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem;
+  padding: .72rem 0;
+  color: var(--body);
+  font-size: .92rem;
+}
+
+.timeline-status button {
+  padding: .34rem .72rem;
+  border: 1px solid var(--border);
+  border-radius: .4rem;
+  color: var(--highlight);
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.timeline-status button:hover {
+  border-color: var(--accent);
+  color: var(--heading);
+}

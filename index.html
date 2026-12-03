@@ -8,6 +8,7 @@
   <title>Nguyen Van Duy Anh — Project Portfolio</title>
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="./timeline.css">
+  <script src="./timeline-live.js" defer></script>
   <script src="./app.js" defer></script>
 </head>
 <body>
@@ -34,7 +35,7 @@
           <a class="button button-primary" href="#projects">Explore the roadmap</a>
           <a class="button button-secondary" href="https://github.com/wakeupat4ann">GitHub profile</a>
         </div>
-        <p class="hero-stack"><span aria-hidden="true"></span>15 public projects <b>·</b> 2024–2026</p>
+        <p class="hero-stack"><span class="hero-stack-line" aria-hidden="true"></span><span id="repo-count">Projects on GitHub</span></p>
       </div>
 
       <section class="project-map" aria-labelledby="map-heading">
@@ -49,18 +50,14 @@
         </div>
         <div class="map-stage">
           <canvas id="map-canvas" aria-hidden="true"></canvas>
-          <div class="map-nodes" role="group" aria-label="Featured projects" aria-describedby="map-instructions">
-            <a class="map-pin" href="#vinfinx" aria-label="VinFinx" data-map-node="vinfinx" data-title="VinFinx" data-summary="A financial guidance demo with home valuation and a mobile walkthrough."><span class="pin-dot" aria-hidden="true"></span><span class="pin-label">VinFinx</span></a>
-            <a class="map-pin" href="#ai-incident-database-explorer" aria-label="AI Incident Database Explorer" data-map-node="ai-incident-database-explorer" data-title="AI Incident Database Explorer" data-summary="A dashboard for exploring AI incidents by time, risk, and location."><span class="pin-dot" aria-hidden="true"></span><span class="pin-label">AI Incidents</span></a>
-            <a class="map-pin" href="#pathlaw" aria-label="PathLaw" data-map-node="pathlaw" data-title="PathLaw" data-summary="Quantitative experiments with path signatures and market data."><span class="pin-dot" aria-hidden="true"></span><span class="pin-label">PathLaw</span></a>
-          </div>
+          <div class="map-nodes" id="map-nodes" role="group" aria-label="Featured projects" aria-describedby="map-instructions"></div>
         </div>
         <div class="map-footer">
           <div class="map-preview" aria-live="polite" aria-atomic="true">
-            <h3 id="map-title">VinFinx</h3>
-            <p id="map-summary">A financial guidance demo with home valuation and a mobile walkthrough.</p>
+            <h3 id="map-title">Explore public projects</h3>
+            <p id="map-summary">The map shows a selection from the live roadmap.</p>
           </div>
-          <a id="map-link" class="map-link" href="#vinfinx">View project</a>
+          <a id="map-link" class="map-link" href="#projects">View roadmap</a>
         </div>
       </section>
     </section>
@@ -73,245 +70,9 @@
         </div>
         <p class="timeline-legend"><span aria-hidden="true">?</span> Private project</p>
       </div>
-      <div class="timeline-year">
-      <h3 id="project-year-2026">2026</h3>
-      <ol class="timeline-list" aria-labelledby="project-year-2026" role="list">
-        <li class="timeline-entry" id="interactive-portfolio" tabindex="-1">
-          <time class="timeline-date" datetime="2026-12-04">Dec 4</time>
-          <div class="timeline-project">
-            <h4>Interactive Portfolio</h4>
-            <p>This static GitHub Pages site pairs a project map with a chronological roadmap.</p>
-            <ul class="timeline-tags" aria-label="Project details" role="list">
-              <li>CSS</li>
-            </ul>
-          </div>
-          <div class="timeline-links">
-            <a href="https://github.com/wakeupat4ann/portfolio-demo" aria-label="Interactive Portfolio repository">Repository</a>
-          </div>
-        </li>
-        <li class="timeline-private">
-          <ul class="timeline-mysteries" aria-label="Private projects" role="list">
-            <li><span aria-hidden="true">?</span><span class="timeline-sr-only">Private project</span></li>
-          </ul>
-        </li>
-        <li class="timeline-entry" id="vinfinx" tabindex="-1">
-          <time class="timeline-date" datetime="2026-11-05">Nov 5</time>
-          <div class="timeline-project">
-            <h4>VinFinx</h4>
-            <p>A three-role financial-guidance demo with indicative home valuation, a financial health view and an interactive mobile walkthrough.</p>
-            <ul class="timeline-tags" aria-label="Project details" role="list">
-              <li>Python</li>
-            </ul>
-          </div>
-          <div class="timeline-links">
-            <a href="https://github.com/wakeupat4ann/VinFinx-APRU-Grand-Final-Demo" aria-label="VinFinx repository">Repository</a>
-          </div>
-        </li>
-        <li class="timeline-private">
-          <ul class="timeline-mysteries" aria-label="Private projects" role="list">
-            <li><span aria-hidden="true">?</span><span class="timeline-sr-only">Private project</span></li>
-            <li><span aria-hidden="true">?</span><span class="timeline-sr-only">Private project</span></li>
-            <li><span aria-hidden="true">?</span><span class="timeline-sr-only">Private project</span></li>
-          </ul>
-        </li>
-        <li class="timeline-private">
-          <ul class="timeline-mysteries" aria-label="Private projects" role="list">
-            <li><span aria-hidden="true">?</span><span class="timeline-sr-only">Private project</span></li>
-          </ul>
-        </li>
-        <li class="timeline-entry" id="financial-document-assistant" tabindex="-1">
-          <time class="timeline-date" datetime="2026-09-07">Sep 7</time>
-          <div class="timeline-project">
-            <h4>Financial Document Assistant</h4>
-            <p>A retrieval-augmented assistant for Vietnamese financial reports that preserves table context and cites the pages behind its answers.</p>
-            <ul class="timeline-tags" aria-label="Project details" role="list">
-              <li>Python</li>
-            </ul>
-          </div>
-          <div class="timeline-links">
-            <a href="https://github.com/wakeupat4ann/AI-Assessment-Test" aria-label="Financial Document Assistant repository">Repository</a>
-          </div>
-        </li>
-        <li class="timeline-entry" id="research-and-ml-profile" tabindex="-1">
-          <time class="timeline-date" datetime="2026-08-14">Aug 14</time>
-          <div class="timeline-project">
-            <h4>Research and ML Profile</h4>
-            <p>An overview of research interests in language-model agents, multi-agent interaction and production machine learning.</p>
-          </div>
-          <div class="timeline-links">
-            <a href="https://github.com/wakeupat4ann/wakeupat4am" aria-label="Research and ML Profile repository">Repository</a>
-          </div>
-        </li>
-        <li class="timeline-private">
-          <ul class="timeline-mysteries" aria-label="Private projects" role="list">
-            <li><span aria-hidden="true">?</span><span class="timeline-sr-only">Private project</span></li>
-          </ul>
-        </li>
-        <li class="timeline-entry" id="pathlaw" tabindex="-1">
-          <time class="timeline-date" datetime="2026-07-02">Jul 2</time>
-          <div class="timeline-project">
-            <h4>PathLaw</h4>
-            <p>A quantitative research project exploring how path signatures describe stochastic processes, with synthetic tests and a market data pipeline.</p>
-            <ul class="timeline-tags" aria-label="Project details" role="list">
-              <li>Python</li>
-            </ul>
-          </div>
-          <div class="timeline-links">
-            <a href="https://github.com/wakeupat4ann/PathLawDynamic---Quant-Project-For-Practicing" aria-label="PathLaw repository">Repository</a>
-          </div>
-        </li>
-        <li class="timeline-private">
-          <ul class="timeline-mysteries" aria-label="Private projects" role="list">
-            <li><span aria-hidden="true">?</span><span class="timeline-sr-only">Private project</span></li>
-            <li><span aria-hidden="true">?</span><span class="timeline-sr-only">Private project</span></li>
-            <li><span aria-hidden="true">?</span><span class="timeline-sr-only">Private project</span></li>
-          </ul>
-        </li>
-        <li class="timeline-entry" id="housing-valuation-model" tabindex="-1">
-          <time class="timeline-date" datetime="2026-06-29">Jun 29</time>
-          <div class="timeline-project">
-            <h4>Vietnamese Housing Valuation Model</h4>
-            <p>An automated valuation model for Vietnamese landed homes with uncertainty intervals and checks for listings outside its reliable coverage.</p>
-            <ul class="timeline-tags" aria-label="Project details" role="list">
-              <li>Python</li>
-            </ul>
-          </div>
-          <div class="timeline-links">
-            <a href="https://github.com/wakeupat4ann/AVM_MikeGreen" aria-label="Vietnamese Housing Valuation Model repository">Repository</a>
-          </div>
-        </li>
-        <li class="timeline-private">
-          <ul class="timeline-mysteries" aria-label="Private projects" role="list">
-            <li><span aria-hidden="true">?</span><span class="timeline-sr-only">Private project</span></li>
-          </ul>
-        </li>
-        <li class="timeline-entry" id="diffusion-planning" tabindex="-1">
-          <time class="timeline-date" datetime="2026-05-25">May 25</time>
-          <div class="timeline-project">
-            <h4>Failure-Memory Diffusion Planning</h4>
-            <p>A GridWorld experiment comparing standard diffusion planning with a planner that remembers failed routes.</p>
-            <ul class="timeline-tags" aria-label="Project details" role="list">
-              <li>Python</li>
-            </ul>
-          </div>
-        </li>
-        <li class="timeline-entry" id="ai-incident-database-explorer" tabindex="-1">
-          <time class="timeline-date" datetime="2026-05-16">May 16</time>
-          <div class="timeline-project">
-            <h4>AI Incident Database Explorer</h4>
-            <p>A Python Shiny dashboard for exploring AI incidents by time, risk, geography and the sources that draw public attention.</p>
-            <ul class="timeline-tags" aria-label="Project details" role="list">
-              <li>Jupyter Notebook</li>
-            </ul>
-          </div>
-          <div class="timeline-links">
-            <a href="https://github.com/wakeupat4ann/Project-2---DataVisualization" aria-label="AI Incident Database Explorer repository">Repository</a>
-          </div>
-        </li>
-        <li class="timeline-entry" id="high-dimensional-volume-estimation" tabindex="-1">
-          <time class="timeline-date" datetime="2026-05-06">May 6</time>
-          <div class="timeline-project">
-            <h4>High-Dimensional Volume Estimation</h4>
-            <p>Notebook experiments that compare computed and estimated volumes of high-dimensional shapes and visualize the lower-dimensional cases.</p>
-            <ul class="timeline-tags" aria-label="Project details" role="list">
-              <li>Jupyter Notebook</li>
-            </ul>
-          </div>
-        </li>
-        <li class="timeline-entry" id="penguin-data-dashboard" tabindex="-1">
-          <time class="timeline-date" datetime="2026-04-05">Apr 5</time>
-          <div class="timeline-project">
-            <h4>Penguin Data Dashboard</h4>
-            <p>An interactive dashboard for exploring penguin measurements, with clustering and forecasting experiments alongside the visualizations.</p>
-            <ul class="timeline-tags" aria-label="Project details" role="list">
-              <li>Python</li>
-            </ul>
-          </div>
-          <div class="timeline-links">
-            <a href="https://github.com/wakeupat4ann/Project-1---Data-Visualization" aria-label="Penguin Data Dashboard repository">Repository</a>
-          </div>
-        </li>
-        <li class="timeline-entry" id="multimodal-fashion-recommendation" tabindex="-1">
-          <time class="timeline-date" datetime="2026-03-30">Mar 30</time>
-          <div class="timeline-project">
-            <h4>Multimodal Fashion Recommendation</h4>
-            <p>A fashion recommender that combines visual embeddings, ranking models and collaborative filtering in a web demo.</p>
-            <ul class="timeline-tags" aria-label="Project details" role="list">
-              <li>Jupyter Notebook</li>
-            </ul>
-          </div>
-        </li>
-        <li class="timeline-entry" id="explainable-fraud-detection" tabindex="-1">
-          <time class="timeline-date" datetime="2026-03-03">Mar 3</time>
-          <div class="timeline-project">
-            <h4>Explainable Fraud Detection</h4>
-            <p>An ensemble for transaction scoring with model explanations, a local scoring API and a web dashboard.</p>
-            <ul class="timeline-tags" aria-label="Project details" role="list">
-              <li>Jupyter Notebook</li>
-            </ul>
-          </div>
-        </li>
-        <li class="timeline-private">
-          <ul class="timeline-mysteries" aria-label="Private projects" role="list">
-            <li><span aria-hidden="true">?</span><span class="timeline-sr-only">Private project</span></li>
-            <li><span aria-hidden="true">?</span><span class="timeline-sr-only">Private project</span></li>
-            <li><span aria-hidden="true">?</span><span class="timeline-sr-only">Private project</span></li>
-            <li><span aria-hidden="true">?</span><span class="timeline-sr-only">Private project</span></li>
-          </ul>
-        </li>
-        <li class="timeline-private">
-          <ul class="timeline-mysteries" aria-label="Private projects" role="list">
-            <li><span aria-hidden="true">?</span><span class="timeline-sr-only">Private project</span></li>
-          </ul>
-        </li>
-      </ol>
-      </div>
-      <div class="timeline-year">
-      <h3 id="project-year-2025">2025</h3>
-      <ol class="timeline-list" aria-labelledby="project-year-2025" role="list">
-        <li class="timeline-entry" id="vinhousing" tabindex="-1">
-          <time class="timeline-date" datetime="2025-12-01">Dec 1</time>
-          <div class="timeline-project">
-            <h4>VinHousing</h4>
-            <p>An off-campus housing platform with verified listings, rental requests, contract workflows and issue reporting.</p>
-            <ul class="timeline-tags" aria-label="Project details" role="list">
-              <li>JavaScript</li>
-            </ul>
-          </div>
-          <div class="timeline-links">
-            <a href="https://github.com/wakeupat4ann/VinUni-database-project-VinHousing" aria-label="VinHousing repository">Repository</a>
-          </div>
-        </li>
-        <li class="timeline-entry" id="hvac-energy-optimization" tabindex="-1">
-          <time class="timeline-date" datetime="2025-10-13">Oct 13</time>
-          <div class="timeline-project">
-            <h4>HVAC Energy Optimization</h4>
-            <p>A building-control simulation that trains a PPO agent to adjust HVAC actions in response to consumption and time-of-use pricing.</p>
-            <ul class="timeline-tags" aria-label="Project details" role="list">
-              <li>Python</li>
-            </ul>
-          </div>
-          <div class="timeline-links">
-            <a href="https://github.com/wakeupat4ann/PPO---Energy-Optimization" aria-label="HVAC Energy Optimization repository">Repository</a>
-          </div>
-        </li>
-      </ol>
-      </div>
-      <div class="timeline-year">
-      <h3 id="project-year-2024">2024</h3>
-      <ol class="timeline-list" aria-labelledby="project-year-2024" role="list">
-        <li class="timeline-entry" id="keyword-extraction-and-retrieval" tabindex="-1">
-          <time class="timeline-date" datetime="2024-11-19">Nov 19</time>
-          <div class="timeline-project">
-            <h4>Keyword Extraction and Retrieval</h4>
-            <p>An early research prototype that experiments with extracting keywords and ranking candidates with several retrieval models.</p>
-          </div>
-          <div class="timeline-links">
-            <a href="https://github.com/wakeupat4ann/Urop24" aria-label="Keyword Extraction and Retrieval repository">Repository</a>
-          </div>
-        </li>
-      </ol>
-      </div>
+      <div id="timeline-status" class="timeline-status" role="status">Checking GitHub for public projects…</div>
+      <div id="timeline-content"></div>
+      <noscript><p>JavaScript loads the latest project list. <a class="text-link" href="https://github.com/wakeupat4ann?tab=repositories">Browse public projects on GitHub</a>.</p></noscript>
     </section>
 
     <section class="section about-section" id="about" aria-labelledby="about-heading">

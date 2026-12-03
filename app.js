@@ -50,26 +50,42 @@ const serviceRoutes = [
 const mapElement = document.querySelector('.project-map');
 
 if (mapElement) {
-  initializeMap(mapElement);
+  let cleanupMap;
+  const mapSettings = { motion: null };
+  const refreshMap = () => {
+    cleanupMap?.();
+    cleanupMap = initializeMap(mapElement, mapSettings);
+  };
+  document.addEventListener('portfolio:projects-ready', refreshMap);
+  refreshMap();
 }
 
-function initializeMap(map) {
+function initializeMap(map, settings) {
   const nodes = Array.from(map.querySelectorAll('[data-map-node]')).slice(0, stationPositions.length);
-  if (!nodes.length) return;
-
-  const stations = stationPositions.slice(0, nodes.length);
   const canvas = map.querySelector('#map-canvas');
+  const motionButton = map.querySelector('#motion-toggle');
+
+  if (!nodes.length) {
+    if (canvas) canvas.width = canvas.width;
+    if (motionButton) motionButton.hidden = true;
+    return;
+  }
+
+  const controller = new AbortController();
+  const listenerOptions = { signal: controller.signal };
+  const stations = stationPositions.slice(0, nodes.length);
   const title = map.querySelector('#map-title');
   const summary = map.querySelector('#map-summary');
   const link = map.querySelector('#map-link');
-  const motionButton = map.querySelector('#motion-toggle');
   const motionLabel = motionButton?.querySelector('.motion-label');
   const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
   const drawing = canvas && createDrawing(canvas, stations);
   let activeStation = stations[0];
-  let motion = !motionPreference.matches;
+  let motion = settings.motion ?? !motionPreference.matches;
   let visible = true;
   let frame = 0;
+  let resizeObserver;
+  let intersectionObserver;
 
   function drawFrame(time) {
     frame = 0;
@@ -81,6 +97,7 @@ function initializeMap(map) {
   }
 
   function refresh() {
+    if (controller.signal.aborted) return;
     window.cancelAnimationFrame(frame);
     drawFrame(window.performance.now());
   }
@@ -121,7 +138,7 @@ function initializeMap(map) {
     button.addEventListener('click', (event) => {
       event.preventDefault();
       selectStation(index);
-    });
+    }, listenerOptions);
     button.addEventListener('keydown', (event) => {
       if (event.altKey || event.ctrlKey || event.metaKey) return;
       if (event.key === ' ') {
@@ -138,33 +155,48 @@ function initializeMap(map) {
       const next = (index + offset + nodes.length) % nodes.length;
       selectStation(next);
       nodes[next].focus();
-    });
+    }, listenerOptions);
   }
 
   if (drawing && motionButton) {
     motionButton.hidden = false;
     motionButton.setAttribute('aria-label', 'Map motion');
-    motionButton.addEventListener('click', () => setMotion(!motion));
+    motionButton.addEventListener('click', () => {
+      settings.motion = !motion;
+      setMotion(settings.motion);
+    }, listenerOptions);
   }
-  motionPreference.addEventListener('change', (event) => setMotion(!event.matches));
-  document.addEventListener('visibilitychange', refresh);
+  motionPreference.addEventListener('change', (event) => {
+    settings.motion = null;
+    setMotion(!event.matches);
+  }, listenerOptions);
+  document.addEventListener('visibilitychange', refresh, listenerOptions);
 
   if (drawing && 'ResizeObserver' in window) {
-    new ResizeObserver(resize).observe(canvas);
+    resizeObserver = new ResizeObserver(resize);
+    resizeObserver.observe(canvas);
   } else if (drawing) {
-    window.addEventListener('resize', resize);
+    window.addEventListener('resize', resize, listenerOptions);
   }
 
   if (drawing && 'IntersectionObserver' in window) {
-    new IntersectionObserver(([entry]) => {
+    intersectionObserver = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       refresh();
-    }).observe(canvas);
+    });
+    intersectionObserver.observe(canvas);
   }
 
   resize();
   selectStation(0);
   setMotion(motion);
+
+  return () => {
+    controller.abort();
+    window.cancelAnimationFrame(frame);
+    resizeObserver?.disconnect();
+    intersectionObserver?.disconnect();
+  };
 }
 
 function createDrawing(canvas, stations) {

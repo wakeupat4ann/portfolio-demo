@@ -1,0 +1,78 @@
+name: Publish portfolio and refresh timeline
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: portfolio-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.repository == 'wakeupat4ann/portfolio-demo' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      publish: ${{ steps.snapshot.outputs.publish }}
+    steps:
+      - name: Check out the portfolio
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Stage only public site files
+        run: |
+          mkdir _site
+          cp .nojekyll index.html cv.html styles.css timeline.css app.js timeline-live.js README.md _site/
+
+      - name: Prepare anonymous project counts
+        id: snapshot
+        env:
+          PORTFOLIO_METADATA_TOKEN: ${{ secrets.PORTFOLIO_METADATA_TOKEN }}
+        run: |
+          if [[ -n "$PORTFOLIO_METADATA_TOKEN" ]]; then
+            python3 scripts/build_timeline_snapshot.py --output _site/timeline-counts.json
+            echo 'Timeline source: authenticated owner metadata.' >> "$GITHUB_STEP_SUMMARY"
+          elif [[ "$GITHUB_EVENT_NAME" == "schedule" ]]; then
+            echo 'Metadata token is not configured. Scheduled refresh skipped.'
+            exit 0
+          else
+            echo 'Metadata token is not configured. Publishing the anonymous baseline.'
+            cp timeline-counts.json _site/timeline-counts.json
+            echo 'Timeline source: checked-in anonymous baseline.' >> "$GITHUB_STEP_SUMMARY"
+          fi
+          echo 'publish=true' >> "$GITHUB_OUTPUT"
+
+      - name: Configure GitHub Pages
+        if: steps.snapshot.outputs.publish == 'true'
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
+      - name: Upload the public site
+        if: steps.snapshot.outputs.publish == 'true'
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: _site
+          include-hidden-files: true
+
+  deploy:
+    if: needs.build.outputs.publish == 'true'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
