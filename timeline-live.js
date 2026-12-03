@@ -41,6 +41,9 @@
   let inFlight = null;
   let requestedAt = 0;
   let checkedInitialAnchor = false;
+  let expandedProjectId = null;
+  let activeProgress = null;
+  const projectRows = new Map();
 
   function textElement(tag, text, className) {
     const element = document.createElement(tag);
@@ -116,7 +119,8 @@
 
     const description = usePublicDescription(rawDescription) ? rawDescription.slice(0, 225).trim() : '';
     const language = cleanText(repo.language).slice(0, 25);
-    const url = !academicTitle && !academicDescription && safeGitHubName.test(rawName) && !/^\.{1,2}$/.test(rawName)
+    const apiName = safeGitHubName.test(rawName) && !/^\.{1,2}$/.test(rawName) ? rawName : '';
+    const url = !academicTitle && !academicDescription && apiName
       ? `${githubOrigin}/${owner}/${encodeURIComponent(rawName)}`
       : '';
 
@@ -125,6 +129,7 @@
       title: title || 'Public project',
       description,
       language,
+      apiName,
       url,
       created,
       month: repo.created_at.slice(0, 7),
@@ -175,6 +180,46 @@
     }
   }
 
+  function closeProgress() {
+    if (!activeProgress) return;
+    activeProgress.controller.abort();
+    activeProgress.button.setAttribute('aria-expanded', 'false');
+    activeProgress.panel.hidden = true;
+    activeProgress.panel.replaceChildren();
+    activeProgress = null;
+  }
+
+  function openProgress(record) {
+    if (activeProgress?.project.id === record.project.id) return;
+    closeProgress();
+    expandedProjectId = record.project.id;
+    record.button.setAttribute('aria-expanded', 'true');
+    record.panel.hidden = false;
+    const controller = new AbortController();
+    activeProgress = { ...record, controller };
+    const dataSource = window.portfolioProgress;
+    if (!dataSource) {
+      record.panel.append(textElement('p', 'Project progress is temporarily unavailable.', 'progress-status'));
+      return;
+    }
+    dataSource.render(record.panel, record.project, controller.signal).then((visible) => {
+      if (visible === false && !controller.signal.aborted) {
+        expandedProjectId = null;
+        update();
+      }
+    }).catch(() => {
+      if (!controller.signal.aborted) {
+        record.panel.replaceChildren(textElement('p', 'Project progress is temporarily unavailable.', 'progress-status'));
+      }
+    });
+  }
+
+  function openLinkedProject(hash) {
+    if (!/^#repo-\d+$/.test(hash)) return;
+    const record = projectRows.get(hash.slice(1));
+    if (record) openProgress(record);
+  }
+
   function publicRow(project) {
     const row = textElement('li', '', 'timeline-entry');
     row.id = project.id;
@@ -182,7 +227,15 @@
     const date = textElement('time', project.date.label, 'timeline-date');
     date.dateTime = project.date.iso;
     const content = textElement('div', '', 'timeline-project');
-    content.append(textElement('h4', project.title));
+    const heading = textElement('h4');
+    const button = textElement('button', '', 'project-progress-toggle');
+    button.type = 'button';
+    button.id = `project-toggle-${project.id}`;
+    button.setAttribute('aria-expanded', 'false');
+    button.setAttribute('aria-controls', `progress-${project.id}`);
+    button.textContent = project.title;
+    heading.append(button);
+    content.append(heading);
     if (project.description) content.append(textElement('p', project.description));
 
     const labels = [project.language, project.fork && 'Fork', project.archived && 'Archived'].filter(Boolean);
@@ -203,6 +256,21 @@
       links.append(link);
       row.append(links);
     }
+    const panel = textElement('section', '', 'project-progress');
+    panel.id = `progress-${project.id}`;
+    panel.setAttribute('aria-labelledby', button.id);
+    panel.hidden = true;
+    row.append(panel);
+    const record = { project, button, panel };
+    projectRows.set(project.id, record);
+    button.addEventListener('click', () => {
+      if (activeProgress?.project.id === project.id) {
+        expandedProjectId = null;
+        closeProgress();
+      } else {
+        openProgress(record);
+      }
+    });
     return row;
   }
 
@@ -255,8 +323,14 @@
     if (!checkedInitialAnchor) {
       checkedInitialAnchor = true;
       if (/^#repo-\d+$/.test(location.hash)) {
+        openLinkedProject(location.hash);
         document.getElementById(location.hash.slice(1))?.scrollIntoView();
       }
+    }
+    if (expandedProjectId) {
+      const record = projectRows.get(expandedProjectId);
+      if (record) openProgress(record);
+      else expandedProjectId = null;
     }
   }
 
@@ -320,6 +394,8 @@
   }
 
   function clearProjects() {
+    closeProgress();
+    projectRows.clear();
     mounts.timeline?.replaceChildren();
     if (mounts.count) mounts.count.textContent = '';
     renderFeatured([]);
@@ -364,6 +440,8 @@
     return inFlight;
   }
 
+  window.addEventListener('hashchange', () => openLinkedProject(location.hash));
+  mounts.mapLink?.addEventListener('click', () => openLinkedProject(mounts.mapLink.hash));
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') update();
   });
