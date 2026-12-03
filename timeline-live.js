@@ -16,7 +16,7 @@
     timeZone: 'Asia/Ho_Chi_Minh',
     year: 'numeric',
     month: '2-digit',
-    day: 'numeric',
+    day: '2-digit',
   });
   const monthLabels = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const courseCode = /\b(?:COMP|MATH|STAT|CSCI|CS|ML|DS|ENGR|EECS|ECON|BUS|FIN|PHYS|CHEM)(?:\s*-?\s*)\d{3,4}[A-Z]?\b/gi;
